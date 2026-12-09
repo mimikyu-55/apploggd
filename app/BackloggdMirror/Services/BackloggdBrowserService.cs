@@ -250,9 +250,9 @@ namespace BackloggdMirror.Services
                     }
                 }
 
-                // Scoped to #new_user: a bare button[type='submit'] would also match the navbar
-                // search button.
-                await page.ClickAsync("#new_user button[type='submit']");
+                // Scoped to the form holding the password field: a bare button[type='submit'] would
+                // also match the navbar search button, and the form's id has changed before.
+                await page.ClickAsync("form:has(#user_password) button[type='submit']");
 
                 Console.WriteLine("[BackloggdBrowserService] Waiting for login completion...");
                 try
